@@ -15,8 +15,10 @@ export function Loader({ onDone }: { onDone: () => void }) {
       .fromTo('.chip-core', { opacity: 0.2 }, { opacity: 1, duration: 0.4, ease: 'power1.out' }, 0.2)
       .fromTo(bar.current, { scaleX: 0 }, { scaleX: 1, duration: 1, ease: 'power2.inOut' }, 0)
       .to(root.current, { autoAlpha: 0, duration: 0.45, ease: 'power2.out' }, '+=0.1');
+    const fallback = window.setTimeout(onDone, 3200);
     return () => {
       tl.kill();
+      window.clearTimeout(fallback);
     };
   }, [onDone]);
 

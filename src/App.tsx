@@ -137,18 +137,41 @@ function Projects() {
                 </span>
               ))}
             </div>
-            {project.images.length > 0 && (
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                {project.images.map((img) => (
-                  <img
-                    key={img.src}
-                    src={img.src}
-                    alt={img.alt}
-                    loading="lazy"
-                    width={960}
-                    height={600}
-                    className="w-full rounded-xl border border-offwhite/10 bg-white object-contain transition duration-500 group-hover:-translate-y-1"
-                  />
+            {project.metrics && (
+              <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {project.metrics.map((m) => (
+                  <div key={m.label} className="rounded-xl border border-offwhite/10 bg-charcoal/40 p-4">
+                    <div className="text-2xl font-semibold text-accent sm:text-3xl">{m.value}</div>
+                    <div className="mt-1 text-xs uppercase tracking-wide text-offwhite/50">{m.label}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {project.comparison && (
+              <div className="mt-8 rounded-xl border border-offwhite/10 bg-charcoal/40 p-6">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-offwhite/50">{project.comparison.caption}</p>
+                <div className="mt-5 grid gap-4">
+                  {project.comparison.models.map((model) => (
+                    <div key={model.name}>
+                      <div className="mb-1.5 flex items-baseline justify-between text-sm">
+                        <span className="text-offwhite/80">{model.name}</span>
+                        <span className="font-mono text-accent">{model.display}</span>
+                      </div>
+                      <div className="h-2 overflow-hidden rounded-full bg-offwhite/10">
+                        <div className="model-bar h-full rounded-full bg-accent" style={{ width: `${model.value}%` }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            {project.pipeline && (
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                {project.pipeline.map((step, i) => (
+                  <div key={step} className="flex items-center gap-3">
+                    <span className="rounded-lg border border-offwhite/15 bg-charcoal/40 px-4 py-2 text-sm text-offwhite/80">{step}</span>
+                    {i < project.pipeline!.length - 1 && <span className="text-accent" aria-hidden="true">&rarr;</span>}
+                  </div>
                 ))}
               </div>
             )}
@@ -302,6 +325,14 @@ export default function App() {
         );
       });
       gsap.fromTo('.hero-glow', { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 2, ease: 'power2.out' });
+      gsap.utils.toArray<HTMLElement>('.model-bar').forEach((bar) => {
+        gsap.from(bar, {
+          scaleX: 0,
+          duration: 1.1,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: bar, start: 'top 92%', once: true },
+        });
+      });
     });
     return () => ctx.revert();
   }, [loaded]);
@@ -336,7 +367,7 @@ export default function App() {
       {!loaded && <Loader onDone={onDone} />}
       <Cursor />
       <Nav />
-      <main className={loaded ? 'opacity-100' : 'opacity-0'}>
+      <main>
         <Hero />
         <Projects />
         <Stack />

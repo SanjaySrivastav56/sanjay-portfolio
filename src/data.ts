@@ -12,27 +12,15 @@ export const profile = {
 };
 
 export const stack = [
-  {
-    category: 'Languages',
-    items: ['Python', 'SQL', 'C++'],
-  },
-  {
-    category: 'Data & BI',
-    items: ['MySQL', 'Power BI', 'DAX', 'Power Query'],
-  },
-  {
-    category: 'Libraries',
-    items: ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'Scikit-learn'],
-  },
-  {
-    category: 'Machine Learning',
-    items: ['Supervised & unsupervised learning', 'Classification', 'Clustering', 'PCA', 'Neural networks'],
-  },
-  {
-    category: 'Tools',
-    items: ['Git', 'GitHub', 'Docker', 'VS Code', 'Jupyter Notebook'],
-  },
+  { category: 'Languages', items: ['Python', 'SQL', 'C++'] },
+  { category: 'Data & BI', items: ['MySQL', 'Power BI', 'DAX', 'Power Query'] },
+  { category: 'Libraries', items: ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'Scikit-learn'] },
+  { category: 'Machine Learning', items: ['Supervised & unsupervised learning', 'Classification', 'Clustering', 'PCA', 'Neural networks'] },
+  { category: 'Tools', items: ['Git', 'GitHub', 'Docker', 'VS Code', 'Jupyter Notebook'] },
 ];
+
+export type Metric = { label: string; value: string };
+export type ModelScore = { name: string; value: number; display: string };
 
 export type Project = {
   title: string;
@@ -41,7 +29,9 @@ export type Project = {
   highlights: string[];
   tech: string[];
   repo: string;
-  images: { src: string; alt: string }[];
+  metrics?: Metric[];
+  comparison?: { caption: string; models: ModelScore[] };
+  pipeline?: string[];
 };
 
 export const projects: Project[] = [
@@ -51,18 +41,25 @@ export const projects: Project[] = [
     summary:
       'An end-to-end supervised machine learning pipeline that predicts loan approval, covering exploratory analysis, feature engineering and model evaluation.',
     highlights: [
-      'Compared K-Nearest Neighbors, Logistic Regression and Naive Bayes classifiers on 1,000 loan records.',
-      'Logistic Regression reached 88% accuracy and a 0.81 F1-score on the test data.',
-      'Evaluated models with precision, recall and F1.',
+      'Compared K-Nearest Neighbors, Logistic Regression and Naive Bayes classifiers on a 1,000-record loan dataset.',
+      'Logistic Regression was the strongest model: 88% accuracy and a 0.81 F1-score on a held-out test set.',
+      'Evaluated every model with precision, recall, F1 and confusion matrices.',
     ],
     tech: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
     repo: 'https://github.com/SanjaySrivastav56/CredictWise-Loan-System-',
-    images: [
-      { src: '/projects/loan-Correlation_HeatMap.png', alt: 'Correlation heat map of loan dataset features' },
-      { src: '/projects/loan-Loan_Status_Applicant_Income.png', alt: 'Loan status by applicant income' },
-      { src: '/projects/loan-KNN_Classifier_Model.png', alt: 'K-Nearest Neighbors classifier results' },
-      { src: '/projects/loan-Logistic_Regression_Model.png', alt: 'Logistic Regression model results' },
+    metrics: [
+      { label: 'Best accuracy', value: '88%' },
+      { label: 'F1 score', value: '0.81' },
+      { label: 'Models compared', value: '3' },
+      { label: 'Loan records', value: '1,000' },
     ],
+    comparison: {
+      caption: 'Test accuracy by model',
+      models: [
+        { name: 'Logistic Regression', value: 88, display: '88%' },
+        { name: 'K-Nearest Neighbors', value: 76.5, display: '76.5%' },
+      ],
+    },
   },
   {
     title: 'AI Neural Style Transfer',
@@ -71,12 +68,12 @@ export const projects: Project[] = [
       'A browser-based neural style transfer app that combines the content of one image with the visual style of another using Adaptive Instance Normalization (AdaIN).',
     highlights: [
       'Uses a VGG19-based encoder, an AdaIN feature transformation and a trained decoder.',
-      'Lets the user upload a content image and a style image, then adjust style strength.',
-      'Runs locally as a Flask web application.',
+      'Lets the user upload a content image and a style image, then adjust style strength from 0 to 1.',
+      'Served as a Flask web application with an image preview and downloadable result.',
     ],
     tech: ['Python', 'PyTorch', 'Flask', 'Pillow', 'Torchvision'],
     repo: 'https://github.com/SanjaySrivastav56/AI-NST-Project',
-    images: [],
+    pipeline: ['Content + style images', 'VGG19 encoder', 'AdaIN feature blend', 'Trained decoder', 'Stylized image'],
   },
 ];
 
