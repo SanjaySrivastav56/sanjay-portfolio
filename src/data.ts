@@ -24,7 +24,6 @@ export type ModelScore = { name: string; value: number; display: string };
 
 export type Project = {
   title: string;
-  period: string;
   summary: string;
   highlights: string[];
   tech: string[];
@@ -35,12 +34,13 @@ export type Project = {
   flows?: { label: string; steps: string[] }[];
   image?: { src: string; alt: string; width: number; height: number };
   liveUrl?: string;
+  banner?: { src: string; alt: string; width: number; height: number; caption: string };
+  diagram?: { src: string; alt: string; width: number; height: number };
 };
 
 export const projects: Project[] = [
   {
     title: 'SpaceRAG: RAG Implementation from Scratch',
-    period: 'December 2026',
     summary:
       'A space mission research assistant that answers questions from NASA and ISRO documents with document and page citations, running locally on a small Ollama model.',
     highlights: [
@@ -59,13 +59,19 @@ export const projects: Project[] = [
         steps: ['Question', 'Cosine similarity search', 'Similarity threshold', 'Ollama answers from passages', 'Citation, numbers and words check', 'Answer with page citations'],
       },
     ],
+    banner: {
+      src: 'projects/mars-perseverance.jpg',
+      alt: 'Perseverance rover on Mars with the Ingenuity helicopter behind it',
+      width: 1600,
+      height: 733,
+      caption: 'Perseverance rover and Ingenuity helicopter on Mars. Image: NASA/JPL-Caltech/MSSS',
+    },
     image: { src: 'projects/spacerag.jpg', alt: 'SpaceRAG app showing the question box and example questions', width: 1250, height: 771 },
     liveUrl: 'https://sanjaysrivastav56.github.io/spacerag/?v=3',
     repo: 'https://github.com/SanjaySrivastav56/spacerag',
   },
   {
     title: 'Credit Wise: Loan Approval System',
-    period: 'January 2026',
     summary:
       'An end-to-end supervised machine learning pipeline that predicts loan approval, covering exploratory analysis, feature engineering and model evaluation.',
     highlights: [
@@ -75,6 +81,12 @@ export const projects: Project[] = [
     ],
     tech: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
     repo: 'https://github.com/SanjaySrivastav56/CredictWise-Loan-System-',
+    diagram: {
+      src: 'projects/loan-workflow.svg',
+      alt: 'Workflow from loan data through cleaning, encoding, splitting and scaling to three models, with Logistic Regression selected',
+      width: 1000,
+      height: 604,
+    },
     metrics: [
       { label: 'Best accuracy', value: '88%' },
       { label: 'F1 score', value: '0.81' },
@@ -91,7 +103,6 @@ export const projects: Project[] = [
   },
   {
     title: 'AI Neural Style Transfer',
-    period: 'Web application',
     summary:
       'A browser-based neural style transfer app that combines the content of one image with the visual style of another using Adaptive Instance Normalization (AdaIN).',
     highlights: [
@@ -101,6 +112,7 @@ export const projects: Project[] = [
     ],
     tech: ['Python', 'PyTorch', 'Flask', 'Pillow', 'Torchvision'],
     repo: 'https://github.com/SanjaySrivastav56/AI-NST-Project',
+    image: { src: 'projects/style-transfer.jpg', alt: 'Style transfer result: a content image and a style image combined into the output image', width: 1185, height: 472 },
     pipeline: ['Content + style images', 'VGG19 encoder', 'AdaIN feature blend', 'Trained decoder', 'Stylized image'],
   },
 ];

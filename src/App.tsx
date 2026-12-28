@@ -11,7 +11,6 @@ const navItems = [
   { id: 'projects', label: 'Projects' },
   { id: 'stack', label: 'Tech Stack' },
   { id: 'certifications', label: 'Certifications' },
-  { id: 'about', label: 'About' },
   { id: 'resume', label: 'Resume' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -105,14 +104,9 @@ function Hero() {
             </a>
           </div>
         </div>
-        <img
-          data-reveal
-          src="profile.jpg"
-          alt={profile.name}
-          width={720}
-          height={900}
-          className="h-auto w-full max-w-xs justify-self-center rounded-3xl border border-offwhite/10"
-        />
+        <div data-reveal data-hover className="photo-frame w-full max-w-xs justify-self-center">
+          <img src="profile.jpg" alt={profile.name} width={720} height={900} className="block h-auto w-full" />
+        </div>
       </div>
     </section>
   );
@@ -122,15 +116,25 @@ function Projects() {
   return (
     <section id="projects" className="mx-auto max-w-6xl px-6 py-28">
       <h2 data-reveal className="text-4xl font-semibold tracking-tight text-offwhite sm:text-5xl">
-        Selected projects
+        Projects
       </h2>
-      <div className="mt-14 grid gap-10">
+      <div className="mt-14 grid grid-cols-1 gap-10">
         {projects.map((project) => (
           <article key={project.title} data-reveal className="project-card group rounded-3xl border border-offwhite/10 bg-offwhite/[0.03] p-6 transition duration-500 hover:border-accent/50 hover:bg-offwhite/[0.06] sm:p-10">
-            <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <h3 className="text-2xl font-semibold text-offwhite sm:text-3xl">{project.title}</h3>
-              <span className="font-mono text-xs uppercase tracking-widest text-accent">{project.period}</span>
-            </div>
+            <h3 className="text-2xl font-semibold text-offwhite sm:text-3xl">{project.title}</h3>
+            {project.banner && (
+              <figure className="mt-6">
+                <img
+                  src={project.banner.src}
+                  alt={project.banner.alt}
+                  width={project.banner.width}
+                  height={project.banner.height}
+                  loading="lazy"
+                  className="h-auto w-full rounded-xl border border-offwhite/10"
+                />
+                <figcaption className="mt-2 text-xs text-offwhite/40">{project.banner.caption}</figcaption>
+              </figure>
+            )}
             <p className="mt-4 max-w-3xl text-offwhite/70">{project.summary}</p>
             <ul className="mt-6 grid gap-2 text-sm text-offwhite/60">
               {project.highlights.map((h) => (
@@ -156,6 +160,18 @@ function Projects() {
                 loading="lazy"
                 className="mt-8 h-auto w-full rounded-xl border border-offwhite/10"
               />
+            )}
+            {project.diagram && (
+              <a href={project.diagram.src} target="_blank" rel="noopener noreferrer" data-hover className="mt-8 block overflow-x-auto rounded-xl border border-offwhite/10">
+                <img
+                  src={project.diagram.src}
+                  alt={project.diagram.alt}
+                  width={project.diagram.width}
+                  height={project.diagram.height}
+                  loading="lazy"
+                  className="h-auto w-full min-w-[40rem]"
+                />
+              </a>
             )}
             {project.flows && (
               <div className="mt-8 grid gap-6 rounded-xl border border-offwhite/10 bg-charcoal/40 p-6">
@@ -291,23 +307,6 @@ function Certifications() {
   );
 }
 
-function About() {
-  return (
-    <section id="about" className="mx-auto grid max-w-6xl gap-12 px-6 py-28 lg:grid-cols-2">
-      <h2 data-reveal className="text-4xl font-semibold tracking-tight text-offwhite sm:text-5xl">
-        About
-      </h2>
-      <div data-reveal className="space-y-6 text-lg leading-relaxed text-offwhite/70">
-        <p>{profile.bio}</p>
-        <p>
-          Core focus areas: classification and clustering with scikit-learn, exploratory data analysis, dashboards in Power BI, and
-          building small web applications around machine learning models.
-        </p>
-      </div>
-    </section>
-  );
-}
-
 function Resume() {
   return (
     <section id="resume" className="mx-auto max-w-6xl px-6 py-28">
@@ -422,7 +421,6 @@ export default function App() {
         <Projects />
         <Stack />
         <Certifications />
-        <About />
         <Resume />
         <Contact />
       </main>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 604" width="1000" height="604" font-family="system-ui, 'Segoe UI', Roboto, sans-serif">
+  <title>Credit Wise loan approval workflow</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#5ee7ff"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="604" fill="#0d0e10"/>
+
+  <g fill="#5ee7ff" font-size="13" letter-spacing="2.5">
+    <text x="15" y="28">DATA PREPARATION</text>
+    <text x="145" y="180">FEATURE ENGINEERING</text>
+    <text x="145" y="330">MODELLING AND EVALUATION</text>
+  </g>
+
+  <g fill="#16181c" stroke="#f2efe9" stroke-opacity="0.22">
+    <rect x="15" y="44" width="220" height="84"/>
+    <rect x="265" y="44" width="220" height="84"/>
+    <rect x="515" y="44" width="220" height="84"/>
+    <rect x="765" y="44" width="220" height="84"/>
+    <rect x="15" y="196" width="220" height="84"/>
+    <rect x="265" y="196" width="220" height="84"/>
+    <rect x="515" y="196" width="220" height="84"/>
+    <rect x="765" y="196" width="220" height="84"/>
+    <rect x="15" y="344" width="320" height="244" fill="none" stroke-dasharray="6 6"/>
+    <rect x="385" y="424" width="250" height="84"/>
+  </g>
+
+  <g stroke="#f2efe9" stroke-opacity="0.22" fill="#16181c">
+    <rect x="31" y="360" width="288" height="62" stroke="#5ee7ff" stroke-opacity="1"/>
+    <rect x="31" y="435" width="288" height="62"/>
+    <rect x="31" y="510" width="288" height="62"/>
+  </g>
+
+  <rect x="685" y="424" width="300" height="84" fill="#5ee7ff"/>
+
+  <g fill="none" stroke="#5ee7ff" stroke-width="1.6" marker-end="url(#arrow)">
+    <path d="M235 86 H263"/>
+    <path d="M485 86 H513"/>
+    <path d="M735 86 H763"/>
+    <path d="M875 128 V152 H125 V194"/>
+    <path d="M235 238 H263"/>
+    <path d="M485 238 H513"/>
+    <path d="M735 238 H763"/>
+    <path d="M875 280 V304 H125 V342"/>
+    <path d="M335 466 H383"/>
+    <path d="M635 466 H683"/>
+  </g>
+
+  <g fill="#f2efe9" font-size="18" font-weight="600" text-anchor="middle">
+    <text x="125" y="81">Loan data</text>
+    <text x="375" y="81">Fill missing values</text>
+    <text x="625" y="81">Explore the data</text>
+    <text x="875" y="81">Drop applicant ID</text>
+    <text x="125" y="233">Encode categories</text>
+    <text x="375" y="233">Reshape features</text>
+    <text x="625" y="233">Split the data</text>
+    <text x="875" y="233">Scale the features</text>
+    <text x="175" y="387">Logistic Regression</text>
+    <text x="175" y="462">Naive Bayes</text>
+    <text x="175" y="537">K-Nearest Neighbors</text>
+    <text x="510" y="461">Evaluate each model</text>
+  </g>
+
+  <g fill="#f2efe9" fill-opacity="0.6" font-size="14" text-anchor="middle">
+    <text x="125" y="106">1,000 loan records</text>
+    <text x="375" y="106">mean or most frequent value</text>
+    <text x="625" y="106">charts and correlations</text>
+    <text x="875" y="106">not useful for prediction</text>
+    <text x="125" y="258">label and one-hot encoding</text>
+    <text x="375" y="258">square DTI and credit score</text>
+    <text x="625" y="258">80% train, 20% test</text>
+    <text x="875" y="258">StandardScaler</text>
+    <text x="175" y="409">accuracy 88%</text>
+    <text x="175" y="484">accuracy 86%</text>
+    <text x="175" y="559">k = 7, accuracy 76.5%</text>
+    <text x="510" y="486">precision, recall, F1, confusion</text>
+  </g>
+
+  <g fill="#0d0e10" text-anchor="middle">
+    <text x="835" y="461" font-size="18" font-weight="700">Best: Logistic Regression</text>
+    <text x="835" y="486" font-size="14">88% accuracy, 0.81 F1-score</text>
+  </g>
+</svg>
