@@ -1,6 +1,8 @@
 # Sanjay Srivastav Portfolio
 
-A static React, TypeScript, Vite and GSAP portfolio. The production build is plain static files in `dist/`, so it can be hosted free on Cloudflare Pages or GitHub Pages.
+A personal portfolio built with React, TypeScript, Vite, Tailwind CSS and GSAP. It builds to static files in `dist/` and is hosted on GitHub Pages.
+
+Live site: https://sanjaysrivastav56.github.io/sanjay-portfolio/
 
 ## Run locally
 
@@ -22,30 +24,18 @@ npm run preview
 
 All text, links and project details are in `src/data.ts`. Project images are in `public/projects/`.
 
-## Before publishing
+## Still to add
 
-- Add the resume PDF as `public/resume.pdf` and link it in the Resume section of `src/App.tsx`.
-- Add a Contra link to `profile.links` in `src/data.ts` once you provide it.
-- Add screenshots for the Neural Style Transfer project to its `images` list in `src/data.ts`.
+- Resume PDF as `public/resume.pdf`, linked from the Resume section in `src/App.tsx`.
+- Contra profile link in `profile.links` in `src/data.ts`.
 
-## Deploy to Cloudflare Pages (Git integration)
+## Deployment
 
-1. Push this folder to a GitHub repository.
-2. In the Cloudflare dashboard, open Workers & Pages, choose Create, then Pages, then Connect to Git, and select the repository.
-3. Use these build settings:
-   - Framework preset: Vite (or None)
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-4. Optionally set the environment variable `NODE_VERSION` to `22`.
-5. Deploy. Each push to the main branch redeploys automatically.
+The site deploys automatically to GitHub Pages. Every push to the `main` branch runs the workflow in `.github/workflows/deploy.yml`, which builds the project and publishes the `dist/` output. The build output directory is `dist` and the build command is `npm run build`.
 
-The site then gets a free `*.pages.dev` address. A custom domain is optional.
-
-## Hosting notes
-
-Cloudflare's free-plan limits can change. Check https://developers.cloudflare.com/pages/platform/limits/ before relying on them. Keep the source on GitHub so the site can be moved to GitHub Pages if needed.
+To redeploy manually, run that workflow from the repository's Actions tab.
 
 ## Notes
 
-- TypeScript is pinned to 5.x because the 7.x native compiler failed to run in this environment.
+- TypeScript is pinned to the 5.x line for build compatibility.
 - The loader and animations respect `prefers-reduced-motion`.
