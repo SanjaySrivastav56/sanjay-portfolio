@@ -74,35 +74,45 @@ function Hero() {
   return (
     <section id="home" className="relative flex min-h-screen items-center overflow-hidden px-6 pt-24">
       <div className="hero-glow pointer-events-none absolute -right-32 top-1/4 h-[28rem] w-[28rem] rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
-      <div className="mx-auto w-full max-w-6xl">
-        <p data-reveal className="font-mono text-sm uppercase tracking-[0.25em] text-accent">
-          Hello, I am
-        </p>
-        <h1 data-reveal className="mt-4 text-5xl font-semibold leading-[1.05] tracking-tight text-offwhite sm:text-7xl lg:text-8xl">
-          {profile.name}
-        </h1>
-        <p data-reveal className="mt-6 text-xl text-offwhite/80 sm:text-2xl">
-          {profile.role}
-        </p>
-        <p data-reveal className="mt-6 max-w-2xl text-base leading-relaxed text-offwhite/60">
-          {profile.bio}
-        </p>
-        <div data-reveal className="mt-10 flex flex-wrap gap-4">
-          <a
-            href="#projects"
-            data-magnetic
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-charcoal"
-          >
-            View projects <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a
-            href="#contact"
-            data-magnetic
-            className="inline-flex items-center gap-2 rounded-full border border-offwhite/30 px-6 py-3 text-sm font-medium text-offwhite transition hover:border-accent hover:text-accent"
-          >
-            Get in touch <Mail className="h-4 w-4" aria-hidden="true" />
-          </a>
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 py-10 lg:grid-cols-[1fr_20rem]">
+        <div>
+          <p data-reveal className="font-mono text-sm uppercase tracking-[0.25em] text-accent">
+            Hello, I am
+          </p>
+          <h1 data-reveal className="mt-4 text-5xl font-semibold leading-[1.05] tracking-tight text-offwhite sm:text-7xl">
+            {profile.name}
+          </h1>
+          <p data-reveal className="mt-6 text-xl text-offwhite/80 sm:text-2xl">
+            {profile.role}
+          </p>
+          <p data-reveal className="mt-6 max-w-2xl text-base leading-relaxed text-offwhite/60">
+            {profile.bio}
+          </p>
+          <div data-reveal className="mt-10 flex flex-wrap gap-4">
+            <a
+              href="#projects"
+              data-magnetic
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-charcoal"
+            >
+              View projects <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href="#contact"
+              data-magnetic
+              className="inline-flex items-center gap-2 rounded-full border border-offwhite/30 px-6 py-3 text-sm font-medium text-offwhite transition hover:border-accent hover:text-accent"
+            >
+              Get in touch <Mail className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
+        <img
+          data-reveal
+          src="profile.jpg"
+          alt={profile.name}
+          width={720}
+          height={900}
+          className="h-auto w-full max-w-xs justify-self-center rounded-3xl border border-offwhite/10"
+        />
       </div>
     </section>
   );
