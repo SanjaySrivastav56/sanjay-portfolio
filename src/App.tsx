@@ -137,6 +137,33 @@ function Projects() {
                 </span>
               ))}
             </div>
+            {project.image && (
+              <img
+                src={project.image.src}
+                alt={project.image.alt}
+                width={project.image.width}
+                height={project.image.height}
+                loading="lazy"
+                className="mt-8 h-auto w-full rounded-xl border border-offwhite/10"
+              />
+            )}
+            {project.flows && (
+              <div className="mt-8 grid gap-6 rounded-xl border border-offwhite/10 bg-charcoal/40 p-6">
+                {project.flows.map((flow) => (
+                  <div key={flow.label}>
+                    <p className="font-mono text-xs uppercase tracking-[0.2em] text-offwhite/50">{flow.label}</p>
+                    <ol className="mt-4 flex flex-wrap items-center gap-3">
+                      {flow.steps.map((step, i) => (
+                        <li key={step} className="flex items-center gap-3">
+                          <span className="rounded-lg border border-offwhite/15 bg-charcoal/40 px-4 py-2 text-sm text-offwhite/80">{step}</span>
+                          {i < flow.steps.length - 1 && <span className="text-accent" aria-hidden="true">&rarr;</span>}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ))}
+              </div>
+            )}
             {project.metrics && (
               <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {project.metrics.map((m) => (
@@ -175,15 +202,28 @@ function Projects() {
                 ))}
               </div>
             )}
-            <a
-              href={project.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-hover
-              className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
-            >
-              View on GitHub <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            <div className="mt-8 flex flex-wrap gap-6">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-hover
+                  className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
+                >
+                  Visit website <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
+              <a
+                href={project.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-hover
+                className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
+              >
+                View on GitHub <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
           </article>
         ))}
       </div>

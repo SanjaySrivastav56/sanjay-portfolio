@@ -32,9 +32,37 @@ export type Project = {
   metrics?: Metric[];
   comparison?: { caption: string; models: ModelScore[] };
   pipeline?: string[];
+  flows?: { label: string; steps: string[] }[];
+  image?: { src: string; alt: string; width: number; height: number };
+  liveUrl?: string;
 };
 
 export const projects: Project[] = [
+  {
+    title: 'SpaceRAG: RAG Implementation from Scratch',
+    period: 'December 2026',
+    summary:
+      'A space mission research assistant that answers questions from NASA and ISRO documents with document and page citations, running locally on a small Ollama model.',
+    highlights: [
+      'Built the retrieval pipeline without LangChain or LlamaIndex: PDF text extraction, overlapping chunks, embeddings and cosine similarity search in NumPy.',
+      'Checks citations, numbers and wording before showing an answer, and says when the documents do not contain it.',
+      'Splits NASA against ISRO comparisons into one question per agency and needs evidence for both.',
+    ],
+    tech: ['Python', 'Streamlit', 'Ollama', 'qwen2.5:1.5b', 'bge-small embeddings', 'NumPy', 'PyMuPDF'],
+    flows: [
+      {
+        label: 'Indexing the documents',
+        steps: ['PDF', 'PyMuPDF text with page numbers', 'Cleaning', 'Overlapping chunks', 'bge-small embeddings', 'NumPy index'],
+      },
+      {
+        label: 'Answering a question',
+        steps: ['Question', 'Cosine similarity search', 'Similarity threshold', 'Ollama answers from passages', 'Citation, numbers and words check', 'Answer with page citations'],
+      },
+    ],
+    image: { src: 'projects/spacerag.jpg', alt: 'SpaceRAG app showing the question box and example questions', width: 1250, height: 771 },
+    liveUrl: 'https://sanjaysrivastav56.github.io/spacerag/?v=3',
+    repo: 'https://github.com/SanjaySrivastav56/spacerag',
+  },
   {
     title: 'Credit Wise: Loan Approval System',
     period: 'January 2026',
