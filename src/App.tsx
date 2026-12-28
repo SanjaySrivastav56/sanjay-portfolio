@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, Cpu, Mail } from 'lucide-react';
+import { ArrowUpRight, Cpu, Download, Mail } from 'lucide-react';
 import { Loader } from './components/Loader';
 import { achievements, certifications, profile, projects, stack } from './data';
 
@@ -313,9 +313,27 @@ function Resume() {
       <div data-reveal className="flex flex-col items-start justify-between gap-8 rounded-3xl border border-accent/30 bg-accent/[0.05] p-10 sm:flex-row sm:items-center">
         <div>
           <h2 className="text-3xl font-semibold text-offwhite sm:text-4xl">Resume</h2>
-          <p className="mt-3 max-w-xl text-offwhite/70">The downloadable resume will be added here once the final PDF is provided.</p>
+          <p className="mt-3 max-w-xl text-offwhite/70">My education, skills, projects and certificates on one page.</p>
         </div>
-        <span className="rounded-full border border-offwhite/20 px-6 py-3 text-sm text-offwhite/50">PDF pending</span>
+        <div className="flex flex-wrap gap-4">
+          <a
+            href="Sanjay_Srivastav_Resume.pdf"
+            download
+            data-magnetic
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-charcoal"
+          >
+            Download resume <Download className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href="Sanjay_Srivastav_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-magnetic
+            className="inline-flex items-center gap-2 rounded-full border border-offwhite/30 px-6 py-3 text-sm font-medium text-offwhite transition hover:border-accent hover:text-accent"
+          >
+            View <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );

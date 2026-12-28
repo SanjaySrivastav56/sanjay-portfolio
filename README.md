@@ -26,7 +26,6 @@ All text, links and project details are in `src/data.ts`. Project images are in 
 
 ## Still to add
 
-- Resume PDF as `public/resume.pdf`, linked from the Resume section in `src/App.tsx`.
 - Contra profile link in `profile.links` in `src/data.ts`.
 
 ## Deployment
