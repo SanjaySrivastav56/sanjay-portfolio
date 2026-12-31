@@ -2,7 +2,15 @@
 
 A personal portfolio built with React, TypeScript, Vite, Tailwind CSS and GSAP. It builds to static files in `dist/` and is hosted on GitHub Pages.
 
-Live site: https://sanjaysrivastav56.github.io/sanjay-portfolio/
+## 🚀 Live now
+
+**My portfolio is live online.** Open it on a phone or computer, with nothing to install.
+
+[![Live portfolio](https://img.shields.io/badge/%F0%9F%9F%A2_LIVE-Open_my_portfolio-0ea5b7?style=for-the-badge)](https://sanjaysrivastav56.github.io/sanjay-portfolio/)
+
+**Link:** https://sanjaysrivastav56.github.io/sanjay-portfolio/
+
+Every update pushed to this repository goes live automatically.
 
 ## Run locally
 
